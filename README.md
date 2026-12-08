@@ -25,17 +25,37 @@
 
 ## 两条流水线在干什么
 
-### ① `build-imagebuilder.sh` — 快路
+### ① `build-imagebuilder.sh` — 快路（推荐）
 
-openwrt.ai 网站的「在线定制」背后就是这套东西：下载 Kwrt 官方
-`kwrt-imagebuilder-ramips-mt7621.Linux-x86_64.tar.zst`，然后
+**不是重新编一套，而是以 openwrt.ai 官方那张固件为基线做增量。**
 
-```bash
-make image PROFILE=jdcloud_re-sp-01b \
-     PACKAGES="luci-app-easytier easytier kmod-tun luci-compat unzip curl wget-ssl ca-bundle"
+1. 下载官方 `kwrt-12.01.2026-ramips-mt7621-jdcloud_re-sp-01b-squashfs-sysupgrade.bin`
+2. 定位 squashfs（`hsqs` 魔数，offset `0x373781`），`unsquashfs` 抠出 `/usr/lib/opkg/status`
+3. 解析出这 279 个包的精确清单，原样喂回 Kwrt ImageBuilder，末尾只追加 `easytier luci-app-easytier`
+4. 用 `-pkg` 把 imagebuilder 默认包里「基线本来就没有」的那些（bash/htop/luci-app-wizard…）裁掉
+5. 从产出的新镜像里再抠一次 status，**逐包 `comm` 比对：基线一个都不许少**
+
+实测结果：
+
+```
+基线 279 包  →  新镜像 281 包
+丢失: 无
+新增: easytier, luci-app-easytier
+镜像 14.81 MB → 22.63 MB（firmware 分区 27.06 MB，占 83.6%）
 ```
 
-产物和网站 VIP 定制出来的完全一致，只是加了 EasyTier。
+固件内实测文件：
+
+```
+/usr/bin/easytier-core    5,850,868 B   ELF32 小端 MIPS
+/usr/bin/easytier-cli     2,265,612 B   ELF32 小端 MIPS
+/etc/init.d/easytier  /etc/rc.d/S99easytier     ← 开机自启
+/etc/config/easytier  /etc/easytier/config.toml
+/usr/lib/lua/luci/{controller,model/cbi,view}/…easytier…
+/usr/lib/lua/luci/i18n/easytier.zh-cn.lmo
+/lib/upgrade/keep.d/{easytier,luci-app-easytier}  ← sysupgrade 保留配置
+/usr/sbin/uhttpd  /etc/rc.d/S50uhttpd  /www/cgi-bin/luci
+```
 
 ### ② `build-source.sh` — 保底路
 
