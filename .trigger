@@ -1,1 +1,1 @@
-﻿mode=both  easytier=2.6.4  trigger=2026-12-08T17:38:35.8063618+08:00
+﻿mode=both  fix=1  trigger=2026-12-08T17:40:39.0882287+08:00

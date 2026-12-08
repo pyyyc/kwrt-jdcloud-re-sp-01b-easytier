@@ -41,16 +41,17 @@ fi
 echo "ImageBuilder = $IB"
 
 log "2/5 下载 ($BASE/$IB)"
-rm -rf ib ib.tar.*
-curl -fL --retry 3 --max-time 900 -o "ib.${IB##*.tar.}" "$BASE/$IB"
-ls -lh ib.tar.*
+rm -rf ib ib.*.zip ib.zst ib.xz ib.gz
+IB_FILE="ib.${IB##*.tar.}"
+curl -fL --retry 3 --max-time 900 -o "$IB_FILE" "$BASE/$IB"
+ls -lh "$IB_FILE"
 
 log "3/5 解包"
 rm -rf ib && mkdir -p ib
-if ! tar -xf "ib.${IB##*.tar.}" -C ib --strip-components=1 2>/dev/null || [ ! -f ib/Makefile ]; then
+if ! tar -xf "$IB_FILE" -C ib --strip-components=1 2>/dev/null || [ ! -f ib/Makefile ]; then
   echo "带 --strip-components=1 解包没拿到 Makefile，改按原样解包"
   rm -rf ib && mkdir -p ib
-  tar -xf "ib.${IB##*.tar.}" -C ib
+  tar -xf "$IB_FILE" -C ib
   top="$(find ib -maxdepth 1 -mindepth 1 -type d | head -n1)"
   [ -n "$top" ] && { shopt -s dotglob; mv "$top"/* ib/; shopt -u dotglob; rmdir "$top"; }
 fi

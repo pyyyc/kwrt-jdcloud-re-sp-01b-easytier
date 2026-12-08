@@ -29,8 +29,9 @@ permissions:
   contents: write
 
 concurrency:
+  # 新推送取消旧运行，否则一个 3 小时的 source job 会一直占着队列
   group: build-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 env:
   TARGET: ramips_mt7621
