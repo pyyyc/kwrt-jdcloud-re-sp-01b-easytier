@@ -76,17 +76,24 @@ echo "--- 可用 profile 中的 jdcloud ---"
 make info 2>/dev/null | grep -iE 'jdcloud|re-sp-01b' || true
 
 log "4.5/5 预检：仓库里到底有没有 easytier"
+# 注意：不要写 `curl | gunzip | grep -q`。set -o pipefail 下 grep -q 提前退出
+# 会给上游发 SIGPIPE，整条流水线返回 141，看起来像"没找到"。
 FOUND=0
 for u in \
   "https://dl.openwrt.ai/releases/25.12/packages/mipsel_24kc/kiddin9/Packages.gz" \
   "https://dl.openwrt.ai/releases/25.12/packages/mipsel_24kc/packages/Packages.gz" ; do
   code="$(curl -o /dev/null -sS -w '%{http_code}' "$u" || true)"
   echo "  $code  $u"
-  if [ "$code" = "200" ]; then
-    if curl -fsSL "$u" | gunzip -c 2>/dev/null | grep -qE '^Package: (luci-app-)?easytier$'; then
-      echo "     ^ 含 easytier"
-      FOUND=$((FOUND+1))
-    fi
+  [ "$code" = "200" ] || continue
+  curl -fsSL "$u" -o /tmp/pkgs.gz || continue
+  if ! gunzip -c /tmp/pkgs.gz > /tmp/pkgs.txt 2>/dev/null; then
+    cp -f /tmp/pkgs.gz /tmp/pkgs.txt
+  fi
+  echo "    索引行数: $(wc -l < /tmp/pkgs.txt)"
+  echo "    easytier 相关 Package 条目:"
+  grep -aE '^Package: .*easytier' /tmp/pkgs.txt | sort -u | sed 's/^/      /' || echo "      (无)"
+  if grep -aqE '^Package: (luci-app-)?easytier$' /tmp/pkgs.txt; then
+    FOUND=$((FOUND+1))
   fi
 done
 [ "$FOUND" -gt 0 ] || { echo "!! 所有仓库索引里都没有 easytier 包，ImageBuilder 这条路走不通"; exit 1; }
