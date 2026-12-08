@@ -1,4 +1,4 @@
-﻿# =============================================================================
+# =============================================================================
 #  一键把本目录推上 GitHub 并触发云编译（Windows / PowerShell）
 #
 #  用法：
@@ -13,6 +13,7 @@ param(
     [switch]$Private,
     [ValidateSet("both", "imagebuilder", "source")]
     [string]$Mode = "both",
+    [string]$EasytierVersion = "2.6.4",
     [switch]$NoWatch
 )
 
@@ -70,10 +71,16 @@ if ($LASTEXITCODE -ne 0) { Write-Host "推送失败" -ForegroundColor Red; exit 
 $owner = (gh api user --jq .login)
 $url   = "https://github.com/$owner/$RepoName"
 
-Write-Host "[5/6] 触发 workflow (mode=$Mode)" -ForegroundColor Cyan
-Start-Sleep -Seconds 5
-gh workflow run build.yml --repo "$owner/$RepoName" -f mode=$Mode -f easytier_version=2.6.4
-Start-Sleep -Seconds 8
+Write-Host "[5/6] 触发构建 (mode=$Mode)" -ForegroundColor Cyan
+# 注意：fine-grained PAT 一般没有 Workflows 权限，`gh workflow run` 会 403。
+# 这里改用 push 触发（只需要 Contents: write），改 .trigger 文件即可重跑。
+"mode=$Mode  easytier=$EasytierVersion  trigger=$(Get-Date -Format o)" |
+    Out-File -Encoding utf8 .trigger
+git add .trigger | Out-Null
+git -c user.name="build-bot" -c user.email="build-bot@users.noreply.github.com" `
+    commit -m "trigger: mode=$Mode" 2>$null | Out-Null
+git push origin main 2>&1 | Out-Host
+Start-Sleep -Seconds 12
 
 Write-Host "[6/6] 当前运行状态" -ForegroundColor Cyan
 gh run list --repo "$owner/$RepoName" --limit 3

@@ -1,9 +1,9 @@
 name: Build Kwrt RE-SP-01B + EasyTier
 
 # 触发方式：
-#   1) 手动：Actions → Build Kwrt RE-SP-01B + EasyTier → Run workflow
-#   2) 脚本：.\setup.ps1  （自动建仓 + 推送 + 触发，推荐）
-# 故意不挂 push 触发，避免「推一次跑两遍」。
+#   1) push 到 main（改 .trigger / 改脚本 / 改 config 都会触发）
+#   2) 手动：Actions → Build Kwrt RE-SP-01B + EasyTier → Run workflow
+#      （手动触发需要 PAT 带 Workflows 权限，push 触发不需要）
 on:
   workflow_dispatch:
     inputs:
@@ -16,6 +16,14 @@ on:
         description: "EasyTier 版本（源码模式使用，必须是上游真实存在的 tag）"
         type: string
         default: "2.6.4"
+  push:
+    branches: [main]
+    paths:
+      - ".trigger"
+      - "build-source.sh"
+      - "build-imagebuilder.sh"
+      - "config/**"
+      - ".github/workflows/build.yml"
 
 permissions:
   contents: write
