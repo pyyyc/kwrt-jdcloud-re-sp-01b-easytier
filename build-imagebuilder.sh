@@ -152,7 +152,10 @@ if [ -n "$DP" ] && [ -n "$BASELINE_PKGS" ]; then
     printf '%s' "$BASELINE_PKGS" | grep -qw "$p" || NEG="$NEG -$p"
   done
 elif [ -n "$BASELINE_PKGS" ]; then
-  HARD_EXCLUDE="${HARD_EXCLUDE:-bash htop luci-app-advancedplus luci-app-syscontrol luci-app-wizard openssh-sftp-server}"
+  # 注意：绝对不要排除 bash。
+  # Kwrt 把 root 的登录 shell 设成 /bin/bash，而 sysupgrade 会保留 /etc/passwd，
+  # 于是没有 bash 的固件刷上去之后 dropbear 认证能过、exec 立刻 exit 1（SSH 全废）。
+  HARD_EXCLUDE="${HARD_EXCLUDE:-htop luci-app-advancedplus luci-app-syscontrol luci-app-wizard openssh-sftp-server}"
   echo "没找到 default_packages，用 HARD_EXCLUDE 兜底: $HARD_EXCLUDE"
   for p in $HARD_EXCLUDE; do
     printf '%s' "$BASELINE_PKGS" | grep -qw "$p" || NEG="$NEG -$p"
