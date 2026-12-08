@@ -1,0 +1,2596 @@
+Package: kmod-nft-tproxy
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-nft-core, kmod-nf-tproxy, kmod-nf-conntrack
+Provides: kmod-nft-tproxy-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: terminfo
+Version: 6.4-r3
+Depends: libc
+Provides: terminfo-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: libuci-lua
+Version: 2025.12.02~66127cd7-r1
+Depends: libc, liblua5.1.5, libuci20250120
+Provides: libuci-lua-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: sing-box
+Version: 99.12.20-r44
+Depends: libc, ca-bundle, kmod-inet-diag, kmod-netlink-diag, kmod-tun
+Provides: sing-box-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: libopenssl3
+ABIVersion: 3
+Version: 3.5.9-r1
+Depends: libc, libatomic1
+Provides: libopenssl-any, libopenssl, libopenssl-any3
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: luci-app-vantage
+Version: 1.3.1-r52
+Depends: libc, luci-base, rpcd, rpcd-mod-iwinfo, rpcd-mod-ucode, ucode-mod-uci, ucode-mod-ubus, ucode-mod-fs, ucode-mod-rtnl, ucode-mod-nl80211
+Provides: luci-app-vantage-any
+Status: install ok installed
+Architecture: all
+Conffiles:
+ /etc/config/vantage d8ddf0096e743d084e169a66b5705909205458626a5419c1b84bae4e24817231
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: liblucihttp0
+ABIVersion: 0
+Version: 2023.03.15~9b5b683f-r1
+Depends: libc
+Provides: liblucihttp-any, liblucihttp, liblucihttp-any0
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: cgi-io
+Version: 2026.07.21~31cb3c89-r1
+Depends: libc, libubox20260213, libubus20251202
+Provides: cgi-io-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: luci-app-adblock
+Version: 27.337.67639~bd4976d
+Depends: libc, luci-base, adblock, ucode-mod-math
+Provides: luci-app-adblock-any
+Status: install ok installed
+Architecture: all
+Installed-Time: 1795435464
+
+Package: luci-lib-base
+Version: 27.326.69129~cb87fe6
+Depends: libc, lua, luci-lib-nixio, luci-lib-ip, luci-lib-jsonc, liblucihttp-lua
+Provides: luci-lib-base-any
+Status: install ok installed
+Architecture: all
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: libc
+Version: 1.2.5-r5
+Depends: libgcc1
+Provides: libc-any
+Status: install hold installed
+Essential: yes
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+
+Package: kmod-macvlan
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1)
+Provides: kmod-macvlan-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-crypto-user
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-crypto-hash, kmod-crypto-manager, kmod-crypto-rng
+Provides: kmod-crypto-user-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-ip6-tunnel
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-iptunnel6
+Provides: kmod-ip6-tunnel-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: luci-app-sysctl
+Version: 1.7.1-r2
+Depends: libc, luci-base, rpcd, rpcd-mod-ucode
+Provides: luci-app-sysctl-any
+Status: install ok installed
+Architecture: all
+Conffiles:
+ /etc/sysctl.d/99-luci-sysctl.conf 8842be0ae3cfff176a7c98caa97c4687b059bab0d6e5927f37d8eb17d9f1b805
+Installed-Time: 1795435464
+
+Package: ucode-mod-log
+Version: 2026.07.09~b885dd0f-r3
+Depends: libc, ucode, libubox20260213
+Provides: ucode-mod-log-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-crypto-gf128
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1)
+Provides: kmod-crypto-gf128-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: miniupnpd-nftables
+Version: 2.3.11-r12
+Depends: libc, libcap-ng, libmnl0, libuuid1, libnftnl11
+Provides: miniupnpd-nftables-any, miniupnpd
+Status: install ok installed
+Architecture: mipsel_24kc
+Conffiles:
+ /etc/config/upnpd 9b648f24442ad2eaca538e5631440a98a617ab43e2984247c51ba5f668cd762a
+Installed-Time: 1795435464
+
+Package: kmod-nft-compat
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-nft-core, kmod-nf-ipt
+Provides: kmod-nft-compat-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: opkg
+Version: 2025.11.05~80503d94-r4
+Depends: libc, uclient-fetch, libpthread, libubox20260213
+Provides: opkg-any
+Status: install ok installed
+Essential: yes
+Architecture: mipsel_24kc
+Conffiles:
+ /etc/opkg.conf 26a52078154f218f09fd06901c7da77d64cb6c1d580462d50cfb3bfa41fcf2e0
+ /etc/opkg/customfeeds.conf 61d1f3aa62fe977614ed0c2f0ad3b2ee2f7b451bfb34812071d86d31a4d43d4a
+Installed-Time: 1795435464
+
+Package: wpad-basic-mbedtls
+Version: 2025.08.26~ca266cc2-r7
+Depends: hostapd-common (= 2025.08.26~ca266cc2-r7), libc, libnl-tiny1, hostapd-common, ucode, libucode20230711, ucode-mod-fs, ucode-mod-nl80211, ucode-mod-rtnl, ucode-mod-ubus, ucode-mod-uloop, libubus20251202, libblobmsg-json20260213, libudebug, libmbedtls21
+Provides: wpad-basic-mbedtls-any, hostapd, wpa-supplicant
+Conflicts: hostapd, hostapd-basic, hostapd-basic-openssl, hostapd-basic-wolfssl, hostapd-basic-mbedtls, hostapd-mini, hostapd-openssl, hostapd-wolfssl, hostapd-mbedtls, wpad, wpad-mesh-openssl, wpad-mesh-wolfssl, wpad-mesh-mbedtls, wpad-basic, wpad-basic-openssl, wpad-basic-wolfssl, wpad, wpad-mesh-openssl, wpad-mesh-wolfssl, wpad-mesh-mbedtls, wpad-basic, wpad-basic-openssl, wpad-basic-wolfssl
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+
+Package: kmod-usb-core
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-usb-common, kmod-nls-base
+Provides: kmod-usb-core-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: libpthread
+Version: 1.2.5-r5
+Depends: libgcc1
+Provides: libpthread-any
+Status: install hold installed
+Essential: yes
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: ubus
+Version: 2026.06.28~24864e78-r2
+Depends: libc, libubus20251202, libblobmsg-json20260213, ubusd
+Provides: ubus-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: iw
+Version: 6.17-r1
+Depends: libc, libnl-tiny1
+Provides: iw-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: luci-theme-vantage
+Version: 1.3.1-r60
+Depends: libc, luci-base, luci-app-vantage, luci-app-vantage-traffic
+Provides: luci-theme-vantage-any
+Status: install ok installed
+Architecture: all
+Conffiles:
+ /etc/config/vantage_theme 744db89921f9ebb9c11c11a8c4489a7b68a759f6d6b47dd020b512cf60da8704
+Installed-Time: 1795435464
+
+Package: kmod-crypto-manager
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-crypto-aead, kmod-crypto-hash
+Provides: kmod-crypto-manager-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-nft-fullcone
+Version: 6.12.118.2023.05.17~07d93b62-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-nft-nat
+Provides: kmod-nft-fullcone-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: rpcd
+Version: 2026.10.04~d99f703e-r1
+Depends: libc, libubus20251202, libubox20260213, libuci20250120, libblobmsg-json20260213, libjson-c5
+Provides: rpcd-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Conffiles:
+ /etc/config/rpcd b4ee4ce95ed9b4e8258cee52454e587068e2247c3f817d1fa9cdb58103946085
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: busybox
+Version: 1.37.0-r6
+Depends: libc, jsonfilter
+Provides: busybox-any
+Conflicts: busybox-selinux
+Status: install ok installed
+Essential: yes
+Architecture: mipsel_24kc
+Conffiles:
+ /etc/syslog.conf e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-crypto-ctr
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-crypto-manager, kmod-crypto-seqiv
+Provides: kmod-crypto-ctr-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: libiwinfo20230701
+ABIVersion: 20230701
+Version: 2026.05.26~66bdd1a0-r1
+Depends: libc, libnl-tiny1, libuci20250120, libubus20251202, libiwinfo-data
+Provides: libiwinfo-any, libiwinfo, libiwinfo-any20230701
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: coremark
+Version: 2025.05.01~1f483d5b-r2
+Depends: libc
+Provides: coremark-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+
+Package: luci-lib-ip
+Version: 27.326.69129~cb87fe6
+Depends: libc, liblua5.1.5, libnl-tiny1
+Provides: luci-lib-ip-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: ip-full
+Version: 6.18.0-r2
+Depends: libbpf1, libc, libmnl0, libnl-tiny1
+Provides: ip, ip-full-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+Alternatives: 300:/sbin/ip:/usr/libexec/ip-full
+
+Package: kmod-nft-fib
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-nft-core
+Provides: kmod-nft-fib-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-nfnetlink
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1)
+Provides: kmod-nfnetlink-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: zram-swap
+Version: 32
+Depends: libc, kmod-zram
+Provides: zram-swap-any
+Status: install ok installed
+Architecture: all
+Installed-Time: 1795435464
+
+Package: libubox20260213
+ABIVersion: 20260213
+Version: 2026.11.02~ff13b89e-r1
+Depends: libc
+Provides: libubox-any, libubox, libubox-any20260213
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: libubus-lua
+Version: 2026.06.28~24864e78-r2
+Depends: libc, libubus20251202, liblua5.1.5
+Provides: libubus-lua-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-crypto-hash
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1)
+Provides: kmod-crypto-hash-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-nf-reject6
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1)
+Provides: kmod-nf-reject6-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: nano
+Version: 9.3-r1
+Depends: libc, libncurses6
+Provides: nano-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+
+Package: kmod-netlink-diag
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1)
+Provides: kmod-netlink-diag-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-tun
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1)
+Provides: kmod-tun-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-crypto-aead
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-crypto-null
+Provides: kmod-crypto-aead-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: swconfig
+Version: 12
+Depends: libc, libuci20250120, libnl-tiny1
+Provides: swconfig-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+
+Package: kmod-inet-diag
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1)
+Provides: kmod-inet-diag-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: chinadns-ng
+Version: 2025.08.09-r1
+Depends: libc
+Provides: chinadns-ng-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-crypto-md5
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-crypto-hash
+Provides: kmod-crypto-md5-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: luci-mod-system
+Version: 27.313.63491~afc41e7
+Depends: libc, luci-base
+Provides: luci-mod-system-any
+Status: install ok installed
+Architecture: all
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: openssl-util
+Version: 3.5.9-r1
+Depends: libc, libopenssl-conf, libopenssl3
+Provides: openssl-util-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-nf-flow
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-nf-conntrack
+Provides: kmod-nf-flow-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: libnl-tiny1
+ABIVersion: 1
+Version: 2025.12.02~40493a65-r1
+Depends: libc
+Provides: libnl-tiny-any, libnl-tiny, libnl-tiny-any1
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-usb-xhci-mtk
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-usb-xhci-hcd, kmod-usb-core
+Provides: kmod-usb-xhci-mtk-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-lib-crc-ccitt
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1)
+Provides: kmod-lib-crc-ccitt-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: ucode-mod-uloop
+Version: 2026.07.09~b885dd0f-r3
+Depends: libc, ucode, libubox20260213
+Provides: ucode-mod-uloop-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: px5g-mbedtls
+Version: 13
+Depends: libc, libmbedtls21
+Provides: px5g, px5g-mbedtls-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: getrandom
+Version: 2025.10.30~6f78fa49-r1
+Depends: libc
+Provides: getrandom-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: libiptext0
+ABIVersion: 0
+Version: 1.8.10-r3
+Depends: libc, libxtables12
+Provides: libiptext-any, libiptext, libiptext-any0
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: ucode-mod-ubus
+Version: 2026.07.09~b885dd0f-r3
+Depends: libc, ucode, libubus20251202, libblobmsg-json20260213
+Provides: ucode-mod-ubus-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: libev
+Version: 4.33-r3
+Depends: libc
+Provides: libev-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: luci-theme-bootstrap
+Version: 27.326.69129~cb87fe6
+Depends: libc, luci-base
+Provides: luci-theme-bootstrap-any
+Status: install ok installed
+Architecture: all
+Installed-Time: 1795435464
+
+Package: kmod-pppoe
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-ppp, kmod-pppox
+Provides: kmod-pppoe-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: luci-app-fan
+Version: 1.0.0-r3-r11
+Depends: libc, coreutils-stat, kmod-hwmon-pwmfan, kmod-thermal, luci-lua-runtime
+Status: install ok installed
+Architecture: all
+Conffiles:
+ /etc/config/luci-fan 37f7d20f4ef8e5e1695e43d35513d6e7b25739e2a30058e32814691ea9ec69cc
+Installed-Time: 1795435464
+
+Package: libuuid1
+ABIVersion: 1
+Version: 2.41.5-r1
+Depends: libc, librt
+Provides: libuuid-any, libuuid, libuuid-any1
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: ipt2socks
+Version: 1.1.4-r1
+Depends: libc, libpthread
+Provides: ipt2socks-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: libcap-ng
+Version: 0.8.4-r2
+Depends: libc
+Provides: libcap-ng-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: luci-lua-runtime
+Version: 27.326.69129~cb87fe6
+Depends: libc, luci-base, lua, luci-lib-base, luci-lib-nixio, luci-lib-ip, luci-lib-jsonc, libubus-lua, liblucihttp-lua, ucode-mod-lua
+Provides: luci-lua-runtime-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-pppox
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-ppp
+Provides: kmod-pppox-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: shellsync
+Version: 0.2-r1
+Depends: libc, libpthread, kmod-macvlan
+Provides: shellsync-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-nf-reject
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1)
+Provides: kmod-nf-reject-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: base-files
+Version: 1719~11.23.2026
+Depends: libc, netifd, jsonfilter, ubi-utils, fstools, fwtool, procd, procd-seccomp, busybox
+Provides: base-files-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Conffiles:
+ /etc/ethers 56bda09b0aa3d1e88107bfa8a1c6e4449d5c1f47245dc1c4037ff9b5db163b7c
+ /etc/group 45e8cab268d4a2254d48ccb1f889630047e81758de54a614cad5449fdbebe19c
+ /etc/hosts c1a978d90673437b35fa9494e0a54294062c152bb653d490b718052ab88447fd
+ /etc/inittab 8b395f7d827753e1e92d4a1c369d9fe16caa23bf742b3f78e4599c4dd9b1b6e3
+ /etc/iproute2/rt_protos a0712b1771c8d5f3e0dcf9a6314880e71aa3498ea1ae873535bdfcf70d814061
+ /etc/iproute2/rt_tables f771e2b81741f70e3faf658dc504f0dc048672fc8caaadea15e46c35da3de8f8
+ /etc/passwd 6a451aa33393f47ade89b8bce4d9711818c2630394c3967265ffed276bb25a55
+ /etc/protocols 7d551355d5540b07b9d86e623cbbc4abecbb94d2a662b3afcc917940eb0e3d52
+ /etc/rc.local 515018aa94eb4937dade12dc0d69890b352af35a5ab5fb8203f9ed10990ac06f
+ /etc/services 754ccc71ca347bc79ac4c45139d416b7cf1e65a919dad1db15613a216cd6b9cc
+ /etc/shadow 9000a74fcbf027301e784909e74e2cfff1b879707432090fadedc8527858873e
+ /etc/shells 8b35ce73c18161a7d7ed16fa244410993bd031515260e3e0c11749047df48d0a
+ /etc/sysctl.conf fa1403135ff66ed23c1c88163ba06d1d13d6ea9e73201728ae0180b3a6902eca
+ /etc/sysupgrade.conf 9e87b05fe2f12c84d1c465b396322748479f64bc40e5bab061887f0bd95020a6
+Installed-Time: 1795435464
+
+Package: kmod-nf-nat
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-nf-conntrack
+Provides: kmod-nf-nat-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-crypto-crc32c
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-crypto-hash
+Provides: kmod-crypto-crc32c-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: ucode-mod-uci
+Version: 2026.07.09~b885dd0f-r3
+Depends: libc, ucode, libuci20250120
+Provides: ucode-mod-uci-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: ucode-mod-lua
+Version: 1
+Depends: libc, libucode20230711, liblua5.1.5
+Provides: ucode-mod-lua-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: coreutils-base64
+Version: 9.9-r2
+Depends: coreutils, libc
+Provides: coreutils-base64-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+Alternatives: 300:/bin/base64:/usr/libexec/base64-coreutils
+
+Package: kmod-mt7615e
+Version: 6.12.118.2026.03.19~39c960c3-r3
+Depends: kernel (= 6.12.118~1-r1), kmod-mac80211, kmod-mt7615-common
+Provides: kmod-mt7615e-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: libustream-mbedtls20201210
+ABIVersion: 20201210
+Version: 2026.03.01~99f1c0db-r1
+Depends: libc, libubox20260213, libmbedtls21
+Provides: libustream-mbedtls-any, libustream-mbedtls, libustream-mbedtls-any20201210
+Conflicts: libustream-openssl, libustream-wolfssl
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+
+Package: netifd
+Version: 2026.02.26~cbb83a18-r2
+Depends: libc, libuci20250120, libnl-tiny1, libubus20251202, ubus, ubusd, jshn, libubox20260213, libudebug, ucode, ucode-mod-fs, ucode-mod-ubus, ucode-mod-uloop, ucode-mod-uci
+Provides: netifd-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Conffiles:
+ /etc/udhcpc.user 4dabffbc2110a29e01babc63d9b8db94da49efd3ed784d35b49a559ac8ce7035
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: coreutils
+Version: 9.9-r2
+Depends: libc
+Provides: coreutils-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: coreutils-stat
+Version: 9.9-r2
+Depends: coreutils, libc
+Provides: coreutils-stat-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+Alternatives: 300:/bin/stat:/usr/libexec/stat-coreutils
+
+Package: firewall4
+Version: 2025.03.17~b6e51575-r4
+Depends: ucode (>= 2022.03.22), libc, kmod-nft-core, kmod-nft-fib, kmod-nft-offload, kmod-nft-nat, kmod-nft-fullcone, nftables-json, ucode, ucode-mod-fs, ucode-mod-ubus, ucode-mod-uci, iptables, ip6tables, kmod-nft-fullcone, kmod-nft-socket, kmod-nft-tproxy
+Provides: firewall4-any, uci-firewall
+Status: install ok installed
+Architecture: mipsel_24kc
+Conffiles:
+ /etc/config/firewall 87665b72e3940b9255cd0799a54b6030d351743351f7c643dbb047698c29acf7
+ /etc/nftables.d/10-custom-filter-chains.nft af5cbfeb3e3b61d32ce134ae33d15330ee27da838e6f4fb9c717f034923b8b16
+ /etc/nftables.d/README 0656d83221c1d000f6b9655757c412f328e332b5bdf25efbfa88611d8104490d
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: uboot-envtools
+Version: 2025.10-r2
+Depends: libc
+Provides: uboot-envtools-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+
+Package: adblock
+Version: 4.5.10-r7
+Depends: libc, jshn, jsonfilter, firewall4, coreutils, coreutils-sort, gawk, ca-bundle, rpcd, rpcd-mod-rpcsys
+Provides: adblock-any
+Status: install ok installed
+Architecture: all
+Conffiles:
+ /etc/adblock/adblock.allowlist 1b73d75d42ac4f293cbcf98e6ad974b044096947847ec16255d3fea212ea8538
+ /etc/adblock/adblock.blocklist e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+ /etc/adblock/adblock.iplist e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+ /etc/config/adblock e46494535b064b9cadb2cc40f5deb3df5413c689c8aa355b9fe329a58e721498
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-usb-xhci-hcd
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-usb-core
+Provides: kmod-usb-xhci-hcd-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: procd
+Version: 2026.03.13~58eb263d-r1
+Depends: libc, ubusd, ubus, libjson-script20260213, ubox, libubox20260213, libudebug, libubus20251202, libblobmsg-json20260213, libjson-c5, jshn
+Provides: procd-any
+Conflicts: procd-selinux
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: resolveip
+Version: 2
+Depends: libc
+Provides: resolveip-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: luci-app-vantage-traffic
+Version: 1.3.1-r4
+Depends: luci-app-vantage (>= 1.3.1), libc, luci-app-vantage, rpcd, ucode, ucode-mod-fs, ucode-mod-rtnl, ucode-mod-uci
+Provides: luci-app-vantage-traffic-any
+Status: install ok installed
+Architecture: all
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-crypto-hmac
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-crypto-hash, kmod-crypto-manager
+Provides: kmod-crypto-hmac-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-crypto-sha256
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-crypto-hash
+Provides: kmod-crypto-sha256-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: libbpf1
+ABIVersion: 1
+Version: 1.6.2-r1
+Depends: libc, libelf1
+Provides: libbpf-any, libbpf, libbpf-any1
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-mt7615-common
+Version: 6.12.118.2026.03.19~39c960c3-r3
+Depends: kernel (= 6.12.118~1-r1), kmod-mac80211, kmod-mt76-core, kmod-mt76-connac, kmod-hwmon-core
+Provides: kmod-mt7615-common-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: ubusd
+Version: 2026.06.28~24864e78-r2
+Depends: libc, libubox20260213, libblobmsg-json20260213
+Provides: ubusd-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: libnetfilter-conntrack3
+ABIVersion: 3
+Version: 1.1.0-r1
+Depends: libc, libnfnetlink0, kmod-nf-conntrack-netlink, libmnl0
+Provides: libnetfilter-conntrack-any, libnetfilter-conntrack, libnetfilter-conntrack-any3
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-crypto-acompress
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1)
+Provides: kmod-crypto-acompress-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: rpcd-mod-ucode
+Version: 2026.10.04~d99f703e-r1
+Depends: libc, libubus20251202, libubox20260213, rpcd, libucode20230711
+Provides: rpcd-mod-ucode-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: ucode-mod-math
+Version: 2026.07.09~b885dd0f-r3
+Depends: libc, ucode
+Provides: ucode-mod-math-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: dns2socks
+Version: 2.1-r1
+Depends: libc, libpthread
+Provides: dns2socks-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-lib-crc32c
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-crypto-crc32c
+Provides: kmod-lib-crc32c-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: libelf1
+ABIVersion: 1
+Version: 0.192-r1
+Depends: libc, zlib
+Provides: libelf-any, libelf, libelf-any1
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: luci-mod-status
+Version: 27.320.46644~a0b78ec
+Depends: libc, luci-base, luci-app-oui, luci-app-vantage, libiwinfo20230701, rpcd-mod-iwinfo, rpcd-mod-rrdns, ucode, ucode-mod-fs, ucode-mod-ubus, ucode-mod-socket
+Provides: luci-mod-status-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-i2c-core
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1)
+Provides: kmod-i2c-core-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: libxtables12
+ABIVersion: 12
+Version: 1.8.10-r3
+Depends: libc
+Provides: libxtables-any, libxtables, libxtables-any12
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-crypto-sha512
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-crypto-hash
+Provides: kmod-crypto-sha512-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-mt76-connac
+Version: 6.12.118.2026.03.19~39c960c3-r3
+Depends: kernel (= 6.12.118~1-r1), kmod-mac80211, kmod-mt76-core
+Provides: kmod-mt76-connac-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: block-mount
+Version: 2026.05.23~16718b6e-r1
+Depends: libc, ubox, libubox20260213, libuci20250120, libblobmsg-json20260213, libjson-c5
+Provides: block-mount-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+
+Package: kmod-crypto-seqiv
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-crypto-aead, kmod-crypto-rng, kmod-crypto-geniv
+Provides: kmod-crypto-seqiv-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-nft-nat
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-nft-core, kmod-nf-nat
+Provides: kmod-nft-nat-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-usb3
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-usb-xhci-hcd, kmod-usb-xhci-mtk, kmod-usb-core
+Provides: kmod-usb3-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+
+Package: luci-app-firewall
+Version: 27.327.43322~d96b083
+Depends: libc, luci-base
+Provides: luci-app-firewall-any
+Status: install ok installed
+Architecture: all
+Installed-Time: 1795435464
+
+Package: kmod-thermal
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-hwmon-core
+Provides: kmod-thermal-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: libmbedtls21
+ABIVersion: 21
+Version: 3.6.7-r1
+Depends: libc
+Provides: libmbedtls-any, libmbedtls, libmbedtls-any21
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-nf-ipt
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1)
+Provides: kmod-nf-ipt-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: libsodium
+Version: 1.0.20-r1
+Depends: libc
+Provides: libsodium-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: luci-lib-ipkg
+Version: 27.326.69129~cb87fe6
+Depends: libc, luci-base, luci-lua-runtime
+Provides: luci-lib-ipkg-any
+Status: install ok installed
+Architecture: all
+Installed-Time: 1795435464
+
+Package: libmnl0
+ABIVersion: 0
+Version: 1.0.5-r1
+Depends: libc
+Provides: libmnl-any, libmnl, libmnl-any0
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: luci-app-crontab-wizard
+Version: 1.0.4-r2
+Depends: libc
+Provides: luci-app-crontab-wizard-any
+Status: install ok installed
+Architecture: all
+Installed-Time: 1795435464
+
+Package: jansson4
+ABIVersion: 4
+Version: 2.14.1-r1
+Depends: libc
+Provides: jansson-any, jansson, jansson-any4
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-mmc
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1)
+Provides: kmod-mmc-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: luci-app-oui
+Version: 1.0.9-r3
+Depends: libc, luci-base
+Provides: luci-app-oui-any
+Status: install ok installed
+Architecture: all
+Conffiles:
+ /etc/config/oui 6b4196f7b8077a8b19834699a39e5077c5f96587a67c911344e7db18950babf7
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: ubi-utils
+Version: 2.3.0-r1
+Depends: libc
+Provides: ubi-utils-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-ip6tables
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-nf-reject6, kmod-nf-ipt6, kmod-ipt-core
+Provides: kmod-ip6tables-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-nf-socket
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1)
+Provides: kmod-nf-socket-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: odhcp6c
+Version: 2026.06.27~10a52220-r3
+Depends: libc, libubox20260213, libubus20251202
+Provides: odhcp6c-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Conffiles:
+ /etc/odhcp6c.user 6d2b77cbb3ff311ea6e7237fe150bf272bf0b3a6c0b4e9e00c6423fd6b637557
+Installed-Time: 1795435464
+
+Package: iptables-nft
+Version: 1.8.10-r3
+Depends: libc, kmod-ipt-core, xtables-nft
+Provides: iptables-nft-any, iptables
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Alternatives: 300:/usr/sbin/iptables:xtables-nft-multi, 300:/usr/sbin/iptables-restore:xtables-nft-multi, 300:/usr/sbin/iptables-save:xtables-nft-multi, 300:/usr/sbin/iptables-nft:xtables-nft-multi, 300:/usr/sbin/iptables-nft-restore:xtables-nft-multi, 300:/usr/sbin/iptables-nft-save:xtables-nft-multi, 300:/usr/sbin/iptables-restore-translate:xtables-nft-multi, 300:/usr/sbin/iptables-translate:xtables-nft-multi
+
+Package: fstools
+Version: 2026.05.23~16718b6e-r1
+Depends: libc, ubox, ubi-utils
+Provides: fstools-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: uclient-fetch
+Version: 2026.06.07~daad21fa-r1
+Depends: libc, libuclient20201210
+Provides: uclient-fetch-any, wget-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+Alternatives: 200:/usr/bin/wget:/bin/uclient-fetch
+
+Package: kmod-crypto-ghash
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-crypto-gf128, kmod-crypto-hash
+Provides: kmod-crypto-ghash-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-nft-socket
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-nft-core, kmod-nf-socket
+Provides: kmod-nft-socket-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: uci
+Version: 2025.12.02~66127cd7-r1
+Depends: libc, libuci20250120
+Provides: uci-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+
+Package: lua
+Version: 5.1.5-r11
+Depends: libc, liblua5.1.5
+Provides: lua-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: ucode-mod-fs
+Version: 2026.07.09~b885dd0f-r3
+Depends: libc, ucode
+Provides: ucode-mod-fs-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: luci-ssl
+Version: 26.325.27163~92d84fc
+Depends: libc, libustream-mbedtls20201210, luci-app-package-manager, luci-light, px5g-mbedtls
+Provides: luci-ssl-any
+Status: install ok installed
+Architecture: all
+Installed-Time: 1795435464
+
+Package: libip4tc2
+ABIVersion: 2
+Version: 1.8.10-r3
+Depends: libc
+Provides: libip4tc-any, libip4tc, libip4tc-any2
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: dropbear
+Version: 2025.89-r3
+Depends: libc
+Provides: dropbear-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Conffiles:
+ /etc/config/dropbear b80472937a530c79953f9f84168ed58aa8a7af2aa083ebba71f68488bf9f87a3
+Installed-Time: 1795435464
+Alternatives: 100:/usr/bin/ssh-keygen:/usr/sbin/dropbear, 100:/usr/bin/scp:/usr/sbin/dropbear, 100:/usr/bin/ssh:/usr/sbin/dropbear
+
+Package: libpcre2
+Version: 10.47-r1
+Depends: libc
+Provides: libpcre2-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: curl
+Version: 8.23.0-r1
+Depends: libc, libcurl4
+Provides: curl-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-hwmon-core
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-i2c-core
+Provides: kmod-hwmon-core-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: libnftnl11
+ABIVersion: 11
+Version: 1.3.1-r1
+Depends: libc, libmnl0
+Provides: libnftnl-any, libnftnl, libnftnl-any11
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: libgmp10
+ABIVersion: 10
+Version: 6.3.0-r2
+Depends: libc
+Provides: libgmp-any, libgmp, libgmp-any10
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: microsocks
+Version: 1.0.5-r3
+Depends: libc, libpthread
+Provides: microsocks-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: luci-compat
+Version: 27.326.69129~cb87fe6
+Depends: libc, luci-lua-runtime, luci-lua-runtime
+Provides: luci-compat-any
+Status: install ok installed
+Architecture: all
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: rpcd-mod-file
+Version: 2026.10.04~d99f703e-r1
+Depends: libc, libubus20251202, libubox20260213, rpcd
+Provides: rpcd-mod-file-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: libubus20251202
+ABIVersion: 20251202
+Version: 2026.06.28~24864e78-r2
+Depends: libc, libubox20260213
+Provides: libubus-any, libubus, libubus-any20251202
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: mtd
+Version: 27
+Depends: libc, libubox20260213
+Provides: mtd-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+
+Package: odhcpd-ipv6only
+Version: 2026.06.29~5d7be43f-r1
+Depends: libc, libjson-c5, libubox20260213, libuci20250120, libubus20251202, libnl-tiny1
+Provides: odhcpd-ipv6only-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+
+Package: coreutils-timeout
+Version: 9.9-r2
+Depends: coreutils, libc, librt
+Provides: coreutils-timeout-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+Alternatives: 300:/usr/bin/timeout:/usr/libexec/timeout-coreutils
+
+Package: procd-seccomp
+Version: 2026.03.13~58eb263d-r1
+Depends: libc, libubox20260213, libblobmsg-json20260213
+Provides: procd-seccomp-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: coreutils-sort
+Version: 9.9-r2
+Depends: coreutils, libc, libpthread
+Provides: coreutils-sort-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+Alternatives: 300:/usr/bin/sort:/usr/libexec/sort-coreutils
+
+Package: ucode-mod-nl80211
+Version: 2026.07.09~b885dd0f-r3
+Depends: libc, ucode, libnl-tiny1, libubox20260213
+Provides: ucode-mod-nl80211-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: libiwinfo-data
+Version: 2026.05.26~66bdd1a0-r1
+Depends: libc
+Provides: libiwinfo-data-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-crypto-authenc
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-crypto-manager, kmod-crypto-null
+Provides: kmod-crypto-authenc-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: ucode
+Version: 2026.07.09~b885dd0f-r3
+Depends: libc, libucode20230711
+Provides: ucode-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: rpcd-mod-luci
+Version: 20240305-r4
+Depends: libc, rpcd, libubox20260213, libubus20251202, libnl-tiny1, kmod-nf-conntrack-netlink
+Provides: rpcd-mod-luci-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: ucode-mod-socket
+Version: 2026.07.09~b885dd0f-r3
+Depends: libc, ucode
+Provides: ucode-mod-socket-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-crypto-ccm
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-crypto-ctr, kmod-crypto-aead
+Provides: kmod-crypto-ccm-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-nf-log
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1)
+Provides: kmod-nf-log-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: luci-app-package-manager
+Version: 27.327.43322~d96b083
+Depends: libc, luci-base
+Provides: luci-app-package-manager-any, luci-app-opkg
+Status: install ok installed
+Architecture: all
+Installed-Time: 1795435464
+
+Package: libuci20250120
+ABIVersion: 20250120
+Version: 2025.12.02~66127cd7-r1
+Depends: libc, libubox20260213
+Provides: libuci-any, libuci, libuci-any20250120
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: urandom-seed
+Version: 3
+Depends: libc, getrandom
+Provides: urandom-seed-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+
+Package: luci-proto-ppp
+Version: 26.325.27163~92d84fc
+Depends: libc
+Provides: luci-proto-ppp-any
+Status: install ok installed
+Architecture: all
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: ppp
+Version: 2.5.2-r4
+Depends: libc, kmod-ppp, shellsync, kmod-mppe
+Provides: ppp-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Conffiles:
+ /etc/ppp/chap-secrets 6981fa176a79f8c12be5826c421b16253a616747018ba7e76752a9d36d1d51d4
+ /etc/ppp/filter 579583b318e0cff706ffc134620b42d3fbce8fc31aeb0ad7eea1cc859868e902
+ /etc/ppp/options 01f7358a5528be037dde329a2ecfb7a63382aababf21d4f5bc085f5acef95133
+Installed-Time: 1795435464
+
+Package: luci-mod-admin-full
+Version: 26.325.27163~92d84fc
+Depends: libc, luci-base, luci-mod-network, luci-mod-status, luci-mod-system
+Provides: luci-mod-admin-full-any
+Status: install ok installed
+Architecture: all
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: luci-base
+Version: 27.339.83465~2ef0e0d
+Depends: libc, rpcd, rpcd-mod-file, rpcd-mod-luci, rpcd-mod-ucode, cgi-io, ucode, ucode-mod-fs, ucode-mod-log, ucode-mod-uci, ucode-mod-ubus, ucode-mod-math, ucode-mod-html, liblucihttp-ucode
+Provides: luci-base-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Conffiles:
+ /etc/config/luci 60078f7c02ed91d23092c9b75cb9ea5c8ee39f7727def813c8201f8e48a296f4
+ /etc/luci-uploads/.placeholder e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: libnettle8
+ABIVersion: 8
+Version: 3.10.2-r1
+Depends: libc, libgmp10
+Provides: libnettle-any, libnettle, libnettle-any8
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-leds-gpio
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1)
+Provides: kmod-leds-gpio-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+
+Package: kmod-gpio-button-hotplug
+Version: 6.12.118-r5
+Depends: kernel (= 6.12.118~1-r1)
+Provides: kmod-gpio-button-hotplug-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+
+Package: logd
+Version: 2025.10.30~6f78fa49-r1
+Depends: libc, libubox20260213, libubus20251202, libblobmsg-json20260213, libudebug
+Provides: logd-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Alternatives: 200:/sbin/logread:/usr/libexec/logread-ubox
+
+Package: xtables-nft
+Version: 1.8.10-r3
+Depends: libc, libnftnl11, libiptext0, libiptext6-0, libiptext-nft0, kmod-nft-compat
+Provides: xtables-nft-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-mt7603
+Version: 6.12.118.2026.03.19~39c960c3-r3
+Depends: kernel (= 6.12.118~1-r1), kmod-mac80211, kmod-mt76-core
+Provides: kmod-mt7603-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+
+Package: kmod-nf-log6
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-nf-log
+Provides: kmod-nf-log6-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: libreadline8
+ABIVersion: 8
+Version: 8.3-r1
+Depends: libc, libncursesw6
+Provides: libreadline-any, libreadline, libreadline-any8
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: xtables-legacy
+Version: 1.8.10-r3
+Depends: libc, kmod-ipt-core, libip4tc2, libip6tc2, libiptext0, libiptext6-0, libxtables12
+Provides: xtables-legacy-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: my-default-settings
+Version: 2-r41
+Depends: libc, luci-base
+Provides: my-default-settings-any
+Status: install ok installed
+Architecture: all
+Conffiles:
+ /etc/nginx/conf.d/webdav.conf.sample 22ae9f459fcfc409843a9af403d1e06564bac2af69d4d3ae7f2b5d76357887fb
+ /etc/nginx/htpasswd.conf ef9a467bf418e3e1afd10b68c9e72393657897d1cd4d0f50f32f10ce65e21d41
+Installed-Time: 1795435464
+
+Package: kmod-usb-common
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1)
+Provides: kmod-usb-common-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: librt
+Version: 1.2.5-r5
+Depends: libpthread
+Provides: librt-any
+Status: install hold installed
+Essential: yes
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: wifi-scripts
+Version: 1.0-r1
+Depends: libc, netifd, ucode, ucode-mod-nl80211, ucode-mod-rtnl, ucode-mod-ubus, ucode-mod-uci, ucode-mod-digest
+Provides: wifi-scripts-any
+Status: install ok installed
+Architecture: all
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-mac80211
+Version: 6.12.118.6.18.55-r2
+Depends: kernel (= 6.12.118~1-r1), kmod-cfg80211, kmod-crypto-cmac, kmod-crypto-ccm, kmod-crypto-gcm, hostapd-common
+Provides: kmod-mac80211-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: luci-proto-ipv6
+Version: 26.325.27163~92d84fc
+Depends: libc
+Provides: luci-proto-ipv6-any
+Status: install ok installed
+Architecture: all
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: simple-obfs-client
+Version: 0.0.5-r1
+Depends: libc, libpthread, libev
+Provides: simple-obfs-client-any, simple-obfs
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: libip6tc2
+ABIVersion: 2
+Version: 1.8.10-r3
+Depends: libc
+Provides: libip6tc-any, libip6tc, libip6tc-any2
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-crypto-ecb
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-crypto-manager
+Provides: kmod-crypto-ecb-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: libudns
+Version: 0.4-r1
+Depends: libc
+Provides: libudns-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: luci-app-ghfu
+Version: 1.6.2-r17
+Depends: libc, luci-base, curl, ca-bundle, luci-lua-runtime
+Provides: luci-app-ghfu-any
+Status: install ok installed
+Architecture: all
+Conffiles:
+ /etc/config/ghfu 8e1da8f137e8d89749a9c8fd51078d522f461ce6d732075433b17fe7f46c33cc
+Installed-Time: 1795435464
+
+Package: shadowsocksr-libev-ssr-local
+Version: 2.5.6-r5
+Depends: libc, libev, libsodium, libopenssl3, libpthread, libpcre2, libudns, zlib
+Provides: shadowsocksr-libev-ssr-local-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-nf-conntrack-netlink
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-nfnetlink, kmod-nf-conntrack
+Provides: kmod-nf-conntrack-netlink-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-crypto-geniv
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-crypto-rng, kmod-crypto-aead
+Provides: kmod-crypto-geniv-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-crypto-des
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1)
+Provides: kmod-crypto-des-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: libjson-script20260213
+ABIVersion: 20260213
+Version: 2026.11.02~ff13b89e-r1
+Depends: libc, libubox20260213
+Provides: libjson-script-any, libjson-script, libjson-script-any20260213
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: libiptext6-0
+ABIVersion: -0
+Version: 1.8.10-r3
+Depends: libc, libxtables12
+Provides: libiptext6-any, libiptext6, libiptext6-any-0
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-mmc-mtk
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-mmc
+Provides: kmod-mmc-mtk-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+
+Package: ds-lite
+Version: 9
+Depends: libc, kmod-ip6-tunnel, resolveip
+Provides: ds-lite-any
+Status: install ok installed
+Architecture: all
+Installed-Time: 1795435464
+
+Package: jshn
+Version: 2026.11.02~ff13b89e-r1
+Depends: libc, libjson-c5, libubox20260213, libblobmsg-json20260213
+Provides: jshn-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: nftables-json
+Version: 1.1.6-r2
+Depends: libc, kmod-nft-core, libnftnl11, jansson4
+Provides: nftables-json-any, nftables
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-ipt-core
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-nf-reject, kmod-nf-ipt, kmod-nf-log
+Provides: kmod-ipt-core-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-crypto-hw-eip93
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-crypto-authenc, kmod-crypto-des, kmod-crypto-md5, kmod-crypto-sha1, kmod-crypto-sha256
+Provides: kmod-crypto-hw-eip93-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+
+Package: kmod-lib-zstd
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-crypto-acompress, kmod-lib-xxhash
+Provides: kmod-lib-zstd-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+
+Package: kmod-nft-offload
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-nf-flow, kmod-nft-nat
+Provides: kmod-nft-offload-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-ppp
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-lib-crc-ccitt, kmod-slhc
+Provides: kmod-ppp-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: libopenssl-conf
+Version: 3.5.9-r1
+Depends: libc, libopenssl3
+Provides: libopenssl-conf-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Conffiles:
+ /etc/ssl/openssl.cnf 8d3133373e2a7146aeabcf24a1a2323077a6f09a730dd5a564a6896f3dfdd1dc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: libncurses6
+ABIVersion: 6
+Version: 6.4-r3
+Depends: libc, terminfo
+Provides: libncurses-any, libncursesw, libncurses, libncurses-any6, libncursesw6
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-ipt-ipset
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-ipt-core, kmod-nfnetlink
+Provides: kmod-ipt-ipset-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: libiptext-nft0
+ABIVersion: 0
+Version: 1.8.10-r3
+Depends: libc, libxtables12
+Provides: libiptext-nft-any, libiptext-nft, libiptext-nft-any0
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-crypto-null
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-crypto-hash
+Provides: kmod-crypto-null-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: gawk
+Version: 5.3.2-r1
+Depends: libc, libncursesw6, libreadline8
+Provides: gawk-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+Alternatives: 200:/usr/bin/awk:/usr/bin/gawk
+
+Package: luci-app-upnp
+Version: 27.332.62503~cc9e366
+Depends: libc, luci-base, miniupnpd, rpcd-mod-ucode
+Provides: luci-app-upnp-any
+Status: install ok installed
+Architecture: all
+Installed-Time: 1795435464
+
+Package: libjson-c5
+ABIVersion: 5
+Version: 0.18-r1
+Depends: libc
+Provides: libjson-c-any, libjson-c, libjson-c-any5
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-mt7615-firmware
+Version: 6.12.118.2026.03.19~39c960c3-r3
+Depends: kernel (= 6.12.118~1-r1), kmod-mac80211, kmod-mt7615e
+Provides: kmod-mt7615-firmware-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+
+Package: uhttpd
+Version: 2026.11.05~93b05e0b-r1
+Depends: libblobmsg-json20260213, libc, libjson-c5, libjson-script20260213, libubox20260213
+Provides: uhttpd-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Conffiles:
+ /etc/config/uhttpd 0520808d7310d2791297db5c4ab4e034de9cc7f5b7ba2e1206f0e1c3b6a1a98f
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-nf-conntrack
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1)
+Provides: kmod-nf-conntrack-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-iptunnel6
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1)
+Provides: kmod-iptunnel6-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: libcurl4
+ABIVersion: 4
+Version: 8.23.0-r1
+Depends: libc, libopenssl3, zlib, libnghttp2-14, ca-bundle
+Provides: libcurl-any, libcurl, libcurl-any4
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: luci-app-wifihistory
+Version: 27.326.69129~cb87fe6
+Depends: libc, luci-base, rpcd-mod-iwinfo, ucode, ucode-mod-fs, ucode-mod-ubus
+Provides: luci-app-wifihistory-any
+Status: install ok installed
+Architecture: all
+Installed-Time: 1795435464
+
+Package: liblua5.1.5
+ABIVersion: 5.1.5
+Version: 5.1.5-r11
+Depends: libc
+Provides: liblua-any, liblua, liblua-any5.1.5
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: zlib
+Version: 1.3.1-r1
+Depends: libc
+Provides: zlib-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-nf-ipt6
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-nf-ipt, kmod-nf-log6
+Provides: kmod-nf-ipt6-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-crypto-gcm
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-crypto-ctr, kmod-crypto-ghash, kmod-crypto-null
+Provides: kmod-crypto-gcm-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-tcp-bbr
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1)
+Provides: kmod-tcp-bbr-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+
+Package: shadowsocksr-libev-ssr-redir
+Version: 2.5.6-r5
+Depends: libc, libev, libsodium, libopenssl3, libpthread, libpcre2, libudns, zlib
+Provides: shadowsocksr-libev-ssr-redir-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: luci-lib-nixio
+Version: 27.326.69129~cb87fe6
+Depends: libc, liblua5.1.5
+Provides: luci-lib-nixio-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: rpcd-mod-rpcsys
+Version: 2026.10.04~d99f703e-r1
+Depends: libc, libubox20260213, libubus20251202, rpcd
+Provides: rpcd-mod-rpcsys-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: ucode-mod-rtnl
+Version: 2026.07.09~b885dd0f-r3
+Depends: libc, ucode, libnl-tiny1, libubox20260213
+Provides: ucode-mod-rtnl-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: libyaml
+Version: 0.2.5-r2
+Depends: libc
+Provides: libyaml-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: ca-bundle
+Version: 20260816-r2
+Depends: libc
+Provides: ca-bundle-any, ca-certs, ca-certificates-any
+Status: install ok installed
+Architecture: all
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-zram
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-lib-lzo
+Provides: kmod-zram-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: liblucihttp-lua
+Version: 2023.03.15~9b5b683f-r1
+Depends: libc, liblucihttp0, liblua5.1.5
+Provides: liblucihttp-lua-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: libuclient20201210
+ABIVersion: 20201210
+Version: 2026.06.07~daad21fa-r1
+Depends: libc, libubox20260213
+Provides: libuclient-any, libuclient, libuclient-any20201210
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-crypto-cmac
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-crypto-hash
+Provides: kmod-crypto-cmac-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: luci-lib-jsonc
+Version: 27.326.69129~cb87fe6
+Depends: libc, liblua5.1.5, libjson-c5
+Provides: luci-lib-jsonc-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: ucode-mod-html
+Version: 1
+Depends: libc, libucode20230711
+Provides: ucode-mod-html-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: tcping
+Version: 0.3-r1
+Depends: libc
+Provides: tcping-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-crypto-rng
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-crypto-hash, kmod-crypto-hmac, kmod-crypto-sha512, kmod-crypto-sha3
+Provides: kmod-crypto-rng-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-nf-conntrack6
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-nf-conntrack
+Provides: kmod-nf-conntrack6-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: luci-light
+Version: 26.325.27163~92d84fc
+Depends: libc, luci-app-firewall, luci-mod-admin-full, luci-proto-ipv6, luci-proto-ppp, luci-theme-bootstrap, rpcd-mod-rrdns, uhttpd, uhttpd-mod-ubus
+Provides: luci-light-any
+Status: install ok installed
+Architecture: all
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: libgcc1
+ABIVersion: 1
+Version: 14.3.0-r5
+Provides: libgcc-any, libgcc, libgcc-any1
+Status: install hold installed
+Essential: yes
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: ucode-mod-digest
+Version: 2026.07.09~b885dd0f-r3
+Depends: libc, ucode
+Provides: ucode-mod-digest-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-lib-xxhash
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1)
+Provides: kmod-lib-xxhash-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-lib-lzo
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-crypto-acompress
+Provides: kmod-lib-lzo-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: luci-lib-uqr
+Version: 26.325.27163~92d84fc
+Depends: libc
+Provides: luci-lib-uqr-any
+Status: install ok installed
+Architecture: all
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: luci-app-quickactions
+Version: 27.339.61464~a8b86af
+Depends: libc, luci-base, rpcd-mod-ucode, rpcd-mod-file, rpcd-mod-luci, ucode-mod-fs, ucode-mod-uci
+Provides: luci-app-quickactions-any
+Status: install ok installed
+Architecture: all
+Conffiles:
+ /etc/config/guestwifi 8f0c8378d4cc2ba62a3c9d68d78fb5757686df651c192471584e730218574bb5
+ /etc/config/hotplug c385431ca4644da2b5367654f1f235f1df621764429b745d1dc9d0d5959649cb
+ /etc/config/quickactions 16067d9987ace07e2373464af3adbf1482b6e0480de632467713af0cbd5042c3
+ /etc/config/taskplan 5b26c1416badccedc6858056f43bec769ec79d58623bb949b36d864cc4e6d2c6
+ /etc/config/wizard 40393c9122bd271102cda5fcf945a3aa1f45ff2aa480e76805dd8f2ceec520f3
+Installed-Time: 1795435464
+
+Package: kmod-mt76-core
+Version: 6.12.118.2026.03.19~39c960c3-r3
+Depends: kernel (= 6.12.118~1-r1), kmod-mac80211
+Provides: kmod-mt76-core-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: ubox
+Version: 2025.10.30~6f78fa49-r1
+Depends: libc, libubox20260213, ubusd, ubus, libubus20251202, libuci20250120
+Provides: ubox-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Conffiles:
+ /etc/modules.conf 83dab538976e37112de89ad9569f77410553bd0a8393d19ed656353218ccf6ae
+Installed-Time: 1795435464
+Auto-Installed: yes
+Alternatives: 100:/sbin/rmmod:/sbin/kmodloader, 100:/sbin/insmod:/sbin/kmodloader, 100:/sbin/lsmod:/sbin/kmodloader, 100:/sbin/modinfo:/sbin/kmodloader, 100:/sbin/modprobe:/sbin/kmodloader
+
+Package: lyaml
+Version: 6.2.7-r2
+Depends: libc, libyaml, lua
+Provides: lyaml-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kernel
+Version: 6.12.118~1-r1
+Depends: libc
+Provides: kernel-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+
+Package: rpcd-mod-iwinfo
+Version: 2026.10.04~d99f703e-r1
+Depends: libiwinfo (>= 2023.01.21), libc, libubus20251202, libubox20260213, rpcd, libiwinfo20230701
+Provides: rpcd-mod-iwinfo-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: luci-mod-network
+Version: 27.313.63491~afc41e7
+Depends: libc, luci-base, rpcd-mod-iwinfo, luci-lib-uqr
+Provides: luci-mod-network-any
+Status: install ok installed
+Architecture: all
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-nft-core
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-nfnetlink, kmod-nf-reject, kmod-nf-reject6, kmod-nf-conntrack6, kmod-nf-nat, kmod-nf-log, kmod-nf-log6, kmod-lib-crc32c
+Provides: kmod-nft-core-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: libucode20230711
+ABIVersion: 20230711
+Version: 2026.07.09~b885dd0f-r3
+Depends: libc, libjson-c5
+Provides: libucode-any, libucode, libucode-any20230711
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: libatomic1
+ABIVersion: 1
+Version: 14.3.0-r5
+Depends: libgcc1
+Provides: libatomic-any, libatomic, libatomic-any1
+Status: install hold installed
+Essential: yes
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-mppe
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-ppp, kmod-crypto-arc4, kmod-crypto-sha1, kmod-crypto-ecb
+Provides: kmod-mppe-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: luci-app-footstrap-files
+Version: 27.327.43322~d96b083
+Depends: libc, luci-base, cgi-io
+Provides: luci-app-footstrap-files-any
+Status: install ok installed
+Architecture: all
+Installed-Time: 1795435464
+
+Package: kmod-nls-base
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1)
+Provides: kmod-nls-base-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: libnfnetlink0
+ABIVersion: 0
+Version: 1.0.2-r1
+Depends: libc
+Provides: libnfnetlink-any, libnfnetlink, libnfnetlink-any0
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: uhttpd-mod-ubus
+Version: 2026.11.05~93b05e0b-r1
+Depends: libblobmsg-json20260213, libc, libubus20251202, uhttpd
+Provides: uhttpd-mod-ubus-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: libblobmsg-json20260213
+ABIVersion: 20260213
+Version: 2026.11.02~ff13b89e-r1
+Depends: libc, libjson-c5, libubox20260213
+Provides: libblobmsg-json-any, libblobmsg-json, libblobmsg-json-any20260213
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: wget-ssl
+Version: 1.25.0-r3
+Depends: libc, libpcre2, zlib, libopenssl3, librt
+Provides: wget-ssl-any, wget, wget-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Alternatives: 400:/usr/bin/wget:/usr/libexec/wget-ssl
+
+Package: fwtool
+Version: 2025.10.03~04cd252e-r1
+Depends: libc
+Provides: fwtool-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: jsonfilter
+Version: 2026.03.16~b9034210-r1
+Depends: libc, libubox20260213, libjson-c5
+Provides: jsonfilter-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: liblucihttp-ucode
+Version: 2023.03.15~9b5b683f-r1
+Depends: libc, liblucihttp0, libucode20230711
+Provides: liblucihttp-ucode-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: hostapd-common
+Version: 2025.08.26~ca266cc2-r7
+Depends: libc
+Provides: hostapd-common-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-crypto-arc4
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-crypto-user
+Provides: kmod-crypto-arc4-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-crypto-sha1
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-crypto-hash
+Provides: kmod-crypto-sha1-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: libudebug
+Version: 2026.01.16~875e1a7a
+Depends: libc, libubox20260213, libubus20251202
+Provides: libudebug-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-crypto-sha3
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-crypto-hash
+Provides: kmod-crypto-sha3-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: wireless-regdb
+Version: 2026.09.03-r1
+Depends: libc
+Provides: wireless-regdb-any
+Status: install ok installed
+Architecture: all
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: urngd
+Version: 2025.10.03~f17e33d9-r1
+Depends: libc, libubox20260213
+Provides: urngd-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+
+Package: kmod-slhc
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1), kmod-lib-crc-ccitt
+Provides: kmod-slhc-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: kmod-cfg80211
+Version: 6.12.118.6.18.55-r2
+Depends: kernel (= 6.12.118~1-r1), iw, wifi-scripts, wireless-regdb
+Provides: kmod-cfg80211-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: rpcd-mod-rrdns
+Version: 20170710
+Depends: libc, libubox20260213, libubus20251202, rpcd
+Provides: rpcd-mod-rrdns-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: ip6tables-zz-legacy
+Version: 1.8.10-r3
+Depends: libc, kmod-ip6tables, xtables-legacy
+Provides: ip6tables-zz-legacy-any, ip6tables, ip6tables-legacy
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+Alternatives: 200:/usr/sbin/ip6tables:xtables-legacy-multi, 200:/usr/sbin/ip6tables-restore:xtables-legacy-multi, 200:/usr/sbin/ip6tables-save:xtables-legacy-multi, 200:/usr/sbin/ip6tables-legacy:xtables-legacy-multi, 200:/usr/sbin/ip6tables-legacy-restore:xtables-legacy-multi, 200:/usr/sbin/ip6tables-legacy-save:xtables-legacy-multi
+
+Package: ppp-mod-pppoe
+Version: 2.5.2-r4
+Depends: libc, kmod-pppoe
+Provides: ppp-mod-pppoe-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+
+Package: kmod-nf-tproxy
+Version: 6.12.118-r1
+Depends: kernel (= 6.12.118~1-r1)
+Provides: kmod-nf-tproxy-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: luci-app-passwall
+Version: 26.12.1-r408
+Depends: libc, coreutils, coreutils-base64, coreutils-nohup, coreutils-timeout, curl, chinadns-ng, dns2socks, dnsmasq-full, ip-full, libuci-lua, lua, luci-compat, luci-lib-jsonc, microsocks, resolveip, tcping, lyaml, ipt2socks, openssl-util, shadowsocksr-libev-ssr-local, shadowsocksr-libev-ssr-redir, simple-obfs-client, sing-box, luci-lua-runtime
+Provides: luci-app-passwall-any
+Status: install ok installed
+Architecture: all
+Conffiles:
+ /etc/config/passwall_server 265f7d11ff742b3993caf88bfbb67fbcf6fe51dda369919b9f4ea141935711fc
+Installed-Time: 1795435464
+
+Package: libnghttp2-14
+ABIVersion: -14
+Version: 1.70.0-r1
+Depends: libc
+Provides: libnghttp2-any, libnghttp2, libnghttp2-any-14
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: coreutils-nohup
+Version: 9.9-r2
+Depends: coreutils, libc
+Provides: coreutils-nohup-any
+Status: install ok installed
+Architecture: mipsel_24kc
+Installed-Time: 1795435464
+Auto-Installed: yes
+Alternatives: 300:/usr/bin/nohup:/usr/libexec/nohup-coreutils
+
+Package: dnsmasq-full
+Version: 2.93-r2
+Depends: libc, libubus20251202, libnettle8, kmod-ipt-ipset, libnetfilter-conntrack3
+Provides: dnsmasq-full-any, dnsmasq
+Status: install ok installed
+Architecture: mipsel_24kc
+Conffiles:
+ /etc/config/dhcp a3ab720d8cd674dced9d6c22963a900e700480d9e666285c52c0cf0a418ba5bb
+ /etc/dnsmasq.conf 1e6ab19c1ae5e70d609ac7b6246541d52042e4dee1892f825266507ef52d7dfd
+Installed-Time: 1795435464
+Auto-Installed: yes
+
+Package: luci-lib-fs
+Version: 1.0-r2
+Depends: libc, luci-lib-nixio
+Provides: luci-lib-fs-any
+Status: install ok installed
+Architecture: all
+Installed-Time: 1795435464
+

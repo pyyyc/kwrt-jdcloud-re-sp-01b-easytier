@@ -58,7 +58,8 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq \
             build-essential bc cpio file gawk git gettext libncurses-dev \
-            libssl-dev python3 python3-setuptools rsync unzip wget xz-utils zlib1g-dev zstd
+            libssl-dev python3 python3-setuptools rsync squashfs-tools \
+            unzip wget xz-utils zlib1g-dev zstd
 
       - name: 构建（ImageBuilder）
         run: bash build-imagebuilder.sh
