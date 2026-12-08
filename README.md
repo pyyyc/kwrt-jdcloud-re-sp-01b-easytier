@@ -1,7 +1,7 @@
 # Kwrt for JDCloud RE-SP-01B + EasyTier
 
 给 **京东云 RE-SP-01B**（ramips / mt7621）在 GitHub Actions 上云编译 Kwrt 固件，
-并**内置 `luci-app-easytier` 及其全部依赖** —— 不用买 openwrt.ai 的 VIP。
+并**内置 `luci-app-easytier` 及其全部依赖**。
 
 - 目标：`ramips/mt7621`，设备 `jdcloud_re-sp-01b`
 - 基础：`kiddin9/Kwrt` 的 `devices/` 覆盖层 + `openwrt/openwrt` `openwrt-25.12`
