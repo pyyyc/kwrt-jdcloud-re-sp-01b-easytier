@@ -55,19 +55,19 @@ make image PROFILE=jdcloud_re-sp-01b \
 
 ---
 
-## 两个必须知道的坑
+## 真跑出来的坑（详见 QUICKSTART.md）
 
-1. **`easytier` 包的默认版本是 2.7.0，但上游根本没发过 2.7.0 的 release。**
-   `easytier/Makefile` 写的是 `PKG_VERSION:=$(or $(EASYTIER_VERSION),2.7.0)`，
-   不覆盖就会去下
-   `easytier-linux-mipsel-v2.7.0.zip` → 404 → 编译失败。
-   本仓库通过 `EASYTIER_VERSION=2.6.4`（已确认存在的 mipsel 资产）覆盖。
-
-2. **ramips/mt7621 的默认配置会编 60 个设备。**
-   `devices/common/.config` 里是 `CONFIG_TARGET_ALL_PROFILES=y` + `CONFIG_ALL_NONSHARED=y`，
-   那是官方出全量固件用的。本仓库在 `config/easytier.config` 里改回单设备
-   （`CONFIG_TARGET_DEVICE_ramips_mt7621_DEVICE_jdcloud_re-sp-01b=y`），
-   时间从十几小时压到 2~3 小时。
+1. **ImageBuilder 的 `repositories.conf` 写死了构建机本地路径**
+   `src kwrt_kiddin9 file://www/wwwroot/dl.openwrt.ai/...` 在 GH runner 上不存在。
+   后果不是报错，而是静默跳过：`Unknown package 'luci-app-easytier'.` → 产出一个
+   **没有 EasyTier 的固件**且 exit 0。必须改写为 `https://dl.openwrt.ai` 并断言 manifest。
+2. **`WS` 少算一层目录** → `out/` 落在 workspace 外，artifact 上传报
+   `No files were found with the provided path: out/*`。
+3. **`set -o pipefail` + `grep -q`** 会因 SIGPIPE 返回 141，看起来像"包里没有"。
+4. **ramips/mt7621 默认编 60 台设备**（`CONFIG_TARGET_ALL_PROFILES=y`），
+   单机构建会跑到十几小时；本仓库改成只编 `jdcloud_re-sp-01b`。
+5. **`devices/common/diy.sh` 依赖 `git_clone_path` 和 `$REPO_TOKEN`**，
+   这两个定义在 workflow 里而不在脚本里，源码路必须自己复刻。
 
 ---
 
