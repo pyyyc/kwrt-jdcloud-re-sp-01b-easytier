@@ -81,7 +81,6 @@ else
   echo "使用 FALLBACK_PKGS"
   PKGS="$FALLBACK_PKGS"
 fi
-
 # ---------------------------------------------------------------------------
 log "1/6 在 $BASE 中查找 ImageBuilder"
 # ---------------------------------------------------------------------------
@@ -141,6 +140,20 @@ for u in \
 done
 
 echo "----- 传给 make 的包数: $(echo $PKGS | wc -w) -----"
+
+# 裁掉 imagebuilder 默认包清单里"基线本来就没有"的那些（bash/htop/luci-app-wizard…），
+# 让产物严格等于「官方基线 + EasyTier」，不夹带。make image 支持用 -pkg 排除。
+if [ -f default_packages ] && [ -n "$BASELINE_PKGS" ]; then
+  NEG=""
+  for p in $(cat default_packages); do
+    printf '%s' "$BASELINE_PKGS" | grep -qw "$p" || NEG="$NEG -$p"
+  done
+  echo "排除 imagebuilder 默认包里基线没有的:$NEG"
+  PKGS="$PKGS $NEG"
+else
+  echo "（没有 default_packages 或没有基线清单，跳过裁剪）"
+fi
+echo "----- 最终包数: $(echo $PKGS | wc -w) -----"
 
 # ---------------------------------------------------------------------------
 log "4/6 make image  PROFILE=$DEVICE"
