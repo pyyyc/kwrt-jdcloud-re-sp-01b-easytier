@@ -14,7 +14,12 @@ ARCH_DIR="${TARGET%_*}"     # ramips
 SUB_DIR="${TARGET#*_}"      # mt7621
 BASE="https://dl.openwrt.ai/releases/targets/${ARCH_DIR}/${SUB_DIR}"
 
-PKGS="${PKGS:-luci-app-easytier easytier kmod-tun luci-compat unzip curl wget-ssl ca-bundle}"
+# ImageBuilder 不读 .config，DEFAULT_PACKAGES 里又没有 web server，
+# 所以必须在这里显式给全 LuCI 前端 + HTTP 服务，否则出来的是"能路由但没界面"的固件：
+#   ping 10.0.0.1 通、浏览器打不开。
+PKGS="${PKGS:-luci-app-easytier easytier kmod-tun luci-compat unzip curl wget-ssl ca-bundle \
+luci-mod-admin-full luci-theme-bootstrap uhttpd uhttpd-mod-ubus \
+luci-i18n-base-zh-cn}"
 
 WS="${GITHUB_WORKSPACE:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)}"
 cd "$WS"
@@ -113,19 +118,33 @@ mkdir -p "$WS/out"
 find bin/targets -type f \( -name '*.bin' -o -name '*.manifest' -o -name '*.tar.gz' \) \
   -exec cp -v {} "$WS/out/" \;
 
-log "校验：固件 manifest 里是否真的带上了 easytier"
+log "校验：固件 manifest 里必须同时有 easytier 和可用的 Web 管理界面"
 MAN="$(ls "$WS"/out/*.manifest 2>/dev/null | head -n1)"
 if [ -z "$MAN" ]; then echo "!! 没找到 .manifest"; exit 1; fi
 echo "manifest = $MAN"
 MISSING=""
+# EasyTier 本体
 grep -qE '^luci-app-easytier[[:space:]]' "$MAN" || MISSING="$MISSING luci-app-easytier"
-grep -qE '^easytier[[:space:]]'            "$MAN" || MISSING="$MISSING easytier"
-grep -qE '^kmod-tun[[:space:]]'            "$MAN" || MISSING="$MISSING kmod-tun"
+grep -qE '^easytier[[:space:]]'          "$MAN" || MISSING="$MISSING easytier"
+grep -qE '^kmod-tun[[:space:]]'          "$MAN" || MISSING="$MISSING kmod-tun"
+# Web 服务器（少这个就是 ping 通但浏览器打不开）
+grep -qE '^(uhttpd|nginx|lighttpd)[[:space:]]' "$MAN" || MISSING="$MISSING web-server"
+# LuCI 前端入口
+grep -qE '^luci-mod-[^[:space:]]*-full[[:space:]]' "$MAN" || MISSING="$MISSING luci-mod-*-full"
 if [ -n "$MISSING" ]; then
   echo "!! 固件里缺少：$MISSING"
   echo "----- 实际 manifest -----"; cat "$MAN"
   exit 1
 fi
-echo "OK  easytier / luci-app-easytier / kmod-tun 都在"
+echo "OK  easytier / luci-app-easytier / kmod-tun / web-server / luci-mod-*-full 都在"
+
+# 分区上限：jdcloud_re-sp-01b 的 firmware 分区 = 0x1ab0000 = 28377088 字节
+PART=28377088
+BIN="$(ls "$WS"/out/*sysupgrade.bin 2>/dev/null | head -n1)"
+if [ -n "$BIN" ]; then
+  SZ=$(stat -c%s "$BIN")
+  echo "镜像大小: $SZ 字节 / 分区 $PART 字节 ($(awk "BEGIN{printf \"%.2f\", $SZ*100/$PART}")%)"
+  [ "$SZ" -le "$PART" ] || { echo "!! 镜像超过 firmware 分区，刷不进去"; exit 1; }
+fi
 
 log "完成"; ls -lh "$WS/out"

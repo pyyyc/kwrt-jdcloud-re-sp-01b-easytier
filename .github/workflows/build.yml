@@ -28,11 +28,6 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  # 新推送取消旧运行，否则一个 3 小时的 source job 会一直占着队列
-  group: build-${{ github.ref }}
-  cancel-in-progress: true
-
 env:
   TARGET: ramips_mt7621
   DEVICE: jdcloud_re-sp-01b
@@ -50,6 +45,10 @@ jobs:
     if: ${{ inputs.mode != 'source' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    # 两条流水线各用各的并发组：改 imagebuilder 不会打断正在跑的源码编译
+    concurrency:
+      group: ib-${{ github.ref }}
+      cancel-in-progress: true
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -111,6 +110,9 @@ jobs:
     if: ${{ inputs.mode != 'imagebuilder' }}
     runs-on: ubuntu-latest
     timeout-minutes: 350
+    concurrency:
+      group: src-${{ github.ref }}
+      cancel-in-progress: false
     steps:
       - name: Checkout
         uses: actions/checkout@v4
