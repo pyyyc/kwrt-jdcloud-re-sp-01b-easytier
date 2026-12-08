@@ -1,0 +1,184 @@
+name: Build Kwrt RE-SP-01B + EasyTier
+
+# 触发方式：
+#   1) 手动：Actions → Build Kwrt RE-SP-01B + EasyTier → Run workflow
+#   2) 脚本：.\setup.ps1  （自动建仓 + 推送 + 触发，推荐）
+# 故意不挂 push 触发，避免「推一次跑两遍」。
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "构建方式：both=两条都跑 / imagebuilder=只要快包 / source=只要源码包"
+        type: choice
+        options: [both, imagebuilder, source]
+        default: both
+      easytier_version:
+        description: "EasyTier 版本（源码模式使用，必须是上游真实存在的 tag）"
+        type: string
+        default: "2.6.4"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  TARGET: ramips_mt7621
+  DEVICE: jdcloud_re-sp-01b
+  OPENWRT_BRANCH: openwrt-25.12
+  EASYTIER_VERSION: ${{ inputs.easytier_version || '2.6.4' }}
+  TZ: Asia/Shanghai
+
+jobs:
+  # ===========================================================================
+  #  快路：Kwrt 官方 ImageBuilder（约 5~10 分钟）
+  #  和 openwrt.ai 网站的 VIP 在线定制是同一套机制
+  # ===========================================================================
+  imagebuilder:
+    name: ImageBuilder 快路（~10 分钟）
+    if: ${{ inputs.mode != 'source' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: 安装依赖
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq \
+            build-essential bc cpio file gawk git gettext libncurses-dev \
+            libssl-dev python3 python3-setuptools rsync unzip wget xz-utils zlib1g-dev zstd
+
+      - name: 构建（ImageBuilder）
+        run: bash build-imagebuilder.sh
+
+      - name: 上传 Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: kwrt-${{ env.DEVICE }}-easytier-imagebuilder
+          path: out/*
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: 发布 Release（免登录下载）
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="kwrt-${DEVICE}-easytier-ib-$(date +%Y%m%d-%H%M)"
+          {
+            echo "## Kwrt for JDCloud RE-SP-01B + EasyTier"
+            echo ""
+            echo "- 构建方式：Kwrt 官方 ImageBuilder（等价于 openwrt.ai 在线定制）"
+            echo "- 设备：\`${DEVICE}\` (ramips/mt7621)"
+            echo "- 内置：luci-app-easytier / easytier / kmod-tun / luci-compat / unzip"
+            echo "- OpenWrt 分支：${OPENWRT_BRANCH}"
+            echo ""
+            echo "刷写：系统 → 备份/升级 → 刷入 \`*-squashfs-sysupgrade.bin\`"
+            echo "（首次从原厂固件刷入请先刷 breed/uboot 或使用 <code>sysupgrade -F</code>）"
+          } > release-notes.md
+          gh release create "$TAG" out/* \
+            --title "Kwrt RE-SP-01B + EasyTier (ImageBuilder) $(date +%Y-%m-%d)" \
+            --notes-file release-notes.md \
+            --repo "$GITHUB_REPOSITORY"
+
+      - name: 汇总
+        run: |
+          {
+            echo "### ImageBuilder 产物"
+            echo '```'
+            ls -lh out/
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  # ===========================================================================
+  #  保底路：全源码编译（约 2~3 小时）
+  #  严格复刻 kiddin9/Kwrt 的 Openwrt-AutoBuild.yml 流水线
+  # ===========================================================================
+  source:
+    name: 源码编译（~2-3 小时）
+    if: ${{ inputs.mode != 'imagebuilder' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: 释放磁盘空间
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc \
+            /opt/hostedtoolcache/CodeQL /usr/local/share/boost \
+            /usr/share/swift /opt/microsoft 2>/dev/null || true
+          sudo apt-get clean
+          df -hT
+
+      - name: 安装依赖
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          sudo -E apt-get -qq update
+          sudo -E apt-get -qq install -y \
+            build-essential clang flex bison g++ gawk gcc-multilib g++-multilib \
+            gettext git libncurses-dev libssl-dev python3-setuptools rsync swig \
+            unzip zlib1g-dev file wget dwarves llvm python3-pyelftools \
+            libpython3-dev aria2 jq qemu-utils ccache rename bc cpio \
+            libelf-dev device-tree-compiler libgmp3-dev libmpc-dev libfuse-dev \
+            zstd xz-utils bzip2 pkg-config libtool-bin autoconf automake
+          sudo -E apt-get -qq autoremove --purge
+          sudo -E apt-get -qq clean
+          sudo timedatectl set-timezone "Asia/Shanghai"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config --global user.name "github-actions[bot]"
+
+      - name: 构建（源码）
+        run: bash build-source.sh
+
+      - name: 上传 Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: kwrt-${{ env.DEVICE }}-easytier-source
+          path: |
+            out/
+            out-config.config
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: 上传失败日志
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log-${{ github.run_id }}
+          path: build.log
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: 发布 Release（免登录下载）
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="kwrt-${DEVICE}-easytier-src-$(date +%Y%m%d-%H%M)"
+          {
+            echo "## Kwrt for JDCloud RE-SP-01B + EasyTier（源码编译）"
+            echo ""
+            echo "- 源码：kiddin9/Kwrt devices + openwrt/${OPENWRT_BRANCH}"
+            echo "- 设备：\`${DEVICE}\` (ramips/mt7621)"
+            echo "- EasyTier 版本：v${EASYTIER_VERSION}"
+            echo "- 内置：luci-app-easytier / easytier / easytier-cli / kmod-tun / luci-compat"
+            echo ""
+            echo "刷写：系统 → 备份/升级 → 刷入 \`*-squashfs-sysupgrade.bin\`"
+          } > release-notes.md
+          gh release create "$TAG" out/* \
+            --title "Kwrt RE-SP-01B + EasyTier (源码) $(date +%Y-%m-%d)" \
+            --notes-file release-notes.md \
+            --repo "$GITHUB_REPOSITORY"
+
+      - name: 汇总
+        run: |
+          {
+            echo "### 源码编译产物"
+            echo '```'
+            ls -lh out/ || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,16 @@
+# 强制换行符，避免 Windows 上 core.autocrlf 把脚本转成 CRLF
+# （CRLF 的 .sh 在 Ubuntu runner 上会报 $'\r': command not found）
+* text=auto eol=lf
+
+*.sh   text eol=lf
+*.yml  text eol=lf
+*.yaml text eol=lf
+*.config text eol=lf
+*.md   text eol=lf
+
+# PowerShell 保持 CRLF 更稳
+*.ps1  text eol=crlf
+
+*.bin  binary
+*.zip  binary
+*.png  binary
