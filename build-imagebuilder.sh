@@ -16,9 +16,10 @@ BASE="https://dl.openwrt.ai/releases/targets/${ARCH_DIR}/${SUB_DIR}"
 
 PKGS="${PKGS:-luci-app-easytier easytier kmod-tun luci-compat unzip curl wget-ssl ca-bundle}"
 
-WS="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+WS="${GITHUB_WORKSPACE:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)}"
 cd "$WS"
 log() { printf '\n\033[1;36m=== %s ===\033[0m\n' "$*"; }
+echo "WORKSPACE = $WS"
 
 log "1/5 在 $BASE 中查找 ImageBuilder"
 IB=""
@@ -61,14 +62,34 @@ cd ib
 log "4/5 检查软件源"
 if [ -f repositories.conf ]; then
   echo "--- 原始 repositories.conf ---"; cat repositories.conf
-  if ! grep -q 'dl.openwrt.ai' repositories.conf; then
-    echo "源不是 dl.openwrt.ai，替换为 Kwrt 源"
-    sed -i 's|https://downloads\.openwrt\.org|https://dl.openwrt.ai|g' repositories.conf
+  # Kwrt 的 imagebuilder 把源写死成构建机本地路径：
+  #   file://www/wwwroot/dl.openwrt.ai/releases/25.12/...
+  # 在 GH runner 上不存在，必须改回公网 https，否则 luci-app-easytier 会
+  # 变成 Unknown package 被静默跳过。
+  sed -i -E 's#file://[^[:space:]]*dl\.openwrt\.ai#https://dl.openwrt.ai#g' repositories.conf
+  echo "--- 改写后 repositories.conf ---"; cat repositories.conf
+  if grep -q 'file://.*dl\.openwrt\.ai' repositories.conf; then
+    echo "!! 仍有 file:// 源没改写成功"; exit 1
   fi
-  echo "--- 最终 repositories.conf ---"; cat repositories.conf
 fi
 echo "--- 可用 profile 中的 jdcloud ---"
 make info 2>/dev/null | grep -iE 'jdcloud|re-sp-01b' || true
+
+log "4.5/5 预检：仓库里到底有没有 easytier"
+FOUND=0
+for u in \
+  "https://dl.openwrt.ai/releases/25.12/packages/mipsel_24kc/kiddin9/Packages.gz" \
+  "https://dl.openwrt.ai/releases/25.12/packages/mipsel_24kc/packages/Packages.gz" ; do
+  code="$(curl -o /dev/null -sS -w '%{http_code}' "$u" || true)"
+  echo "  $code  $u"
+  if [ "$code" = "200" ]; then
+    if curl -fsSL "$u" | gunzip -c 2>/dev/null | grep -qE '^Package: (luci-app-)?easytier$'; then
+      echo "     ^ 含 easytier"
+      FOUND=$((FOUND+1))
+    fi
+  fi
+done
+[ "$FOUND" -gt 0 ] || { echo "!! 所有仓库索引里都没有 easytier 包，ImageBuilder 这条路走不通"; exit 1; }
 
 log "5/5 make image  PROFILE=$DEVICE"
 set +e
@@ -84,4 +105,20 @@ fi
 mkdir -p "$WS/out"
 find bin/targets -type f \( -name '*.bin' -o -name '*.manifest' -o -name '*.tar.gz' \) \
   -exec cp -v {} "$WS/out/" \;
+
+log "校验：固件 manifest 里是否真的带上了 easytier"
+MAN="$(ls "$WS"/out/*.manifest 2>/dev/null | head -n1)"
+if [ -z "$MAN" ]; then echo "!! 没找到 .manifest"; exit 1; fi
+echo "manifest = $MAN"
+MISSING=""
+grep -qE '^luci-app-easytier[[:space:]]' "$MAN" || MISSING="$MISSING luci-app-easytier"
+grep -qE '^easytier[[:space:]]'            "$MAN" || MISSING="$MISSING easytier"
+grep -qE '^kmod-tun[[:space:]]'            "$MAN" || MISSING="$MISSING kmod-tun"
+if [ -n "$MISSING" ]; then
+  echo "!! 固件里缺少：$MISSING"
+  echo "----- 实际 manifest -----"; cat "$MAN"
+  exit 1
+fi
+echo "OK  easytier / luci-app-easytier / kmod-tun 都在"
+
 log "完成"; ls -lh "$WS/out"

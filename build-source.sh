@@ -18,8 +18,9 @@ OPENWRT_REPO="${OPENWRT_REPO:-https://github.com/openwrt/openwrt}"
 # 不覆盖就会 404。实测存在的 mipsel 资产版本是 2.6.4。
 EASYTIER_VERSION="${EASYTIER_VERSION:-2.6.4}"
 
-WS="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+WS="${GITHUB_WORKSPACE:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)}"
 cd "$WS"
+echo "WORKSPACE = $WS"
 
 log() { printf '\n\033[1;36m=== %s ===\033[0m\n' "$*"; }
 
