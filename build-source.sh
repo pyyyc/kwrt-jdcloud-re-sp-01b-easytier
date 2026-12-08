@@ -123,16 +123,35 @@ done < <(find "devices/$TARGET/patches" -maxdepth 1 -type f -name '*.patch' \
 # ---------------------------------------------------------------------------
 log "7/9 make defconfig"
 # ---------------------------------------------------------------------------
+# Kwrt 的 diy.sh 里有一句 `sed -i '/refresh_config();/d' scripts/feeds`，
+# 把 feeds 安装后刷新 .config 的那步删掉了。结果是第一遍 defconfig 时
+# tmp/.config-target.in 里还没有我们的设备符号，写进去的 =y 会被 kconfig
+# 静默丢弃（不报错）。所以必须：先 defconfig 建好符号表，再追加一次，再 defconfig。
+make prepare-tmpinfo || true
 make defconfig
 
+cat >> .config <<'CFGEOF'
+
+CONFIG_TARGET_DEVICE_ramips_mt7621_DEVICE_jdcloud_re-sp-01b=y
+CONFIG_PACKAGE_easytier=y
+CONFIG_PACKAGE_luci-app-easytier=y
+CONFIG_PACKAGE_kmod-tun=y
+CONFIG_PACKAGE_luci-compat=y
+CFGEOF
+make defconfig
+
+echo "----- 诊断：目标与设备 -----"
+grep -nE 'DEVICE_jdcloud|^CONFIG_TARGET_(ramips|ramips_mt7621|MULTI_PROFILE|ALL_PROFILES)' .config || echo "  (无匹配)"
+echo "----- 诊断：easytier -----"
+grep -nE 'easytier' .config || echo "  (无匹配)"
+
 echo "----- 关键配置确认 -----"
-grep -E '^CONFIG_TARGET_ramips_mt7621_DEVICE_jdcloud_re-sp-01b=y' .config || {
+grep -qE '^CONFIG_TARGET_DEVICE_ramips_mt7621_DEVICE_jdcloud_re-sp-01b=y' .config || {
   echo "!! 设备符号没选中，中止"; exit 1; }
 for s in CONFIG_PACKAGE_easytier CONFIG_PACKAGE_luci-app-easytier CONFIG_PACKAGE_kmod-tun; do
   grep -qE "^${s}=y" .config || { echo "!! $s 未启用，中止"; exit 1; }
   echo "OK  $s=y"
 done
-grep -E '^CONFIG_TARGET_ALL_PROFILES|^CONFIG_ALL_NONSHARED|^CONFIG_IB=' .config || true
 cp -f .config "$WS/out-config.config"
 
 # ---------------------------------------------------------------------------
